@@ -36,7 +36,9 @@ func createRouters(h Handlers) *echo.Echo {
 	// router.Use(middleware.CSRF())
 	// router.Use(middleware.Gzip())
 	router.Use(middleware.RequestLogger())
-	// router.Use(middleware.RateLimiter(middleware.NewRateLimiterMemoryStore(20.0)))
+	if h.Config.RateLimitEnabled {
+		router.Use(middleware.RateLimiter(middleware.NewRateLimiterMemoryStore(h.Config.RateLimitPerSecond)))
+	}
 	router.Use(middleware.Recover())
 	router.Use(middleware.Secure())
 
